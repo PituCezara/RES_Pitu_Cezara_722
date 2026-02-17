@@ -88,5 +88,49 @@ public class AstronautService {
                         f.getExperienceLevel()))
                 .toList();
     }
+/// ordonam in ordine inversa ca sa salvam in fisier
+    public List<String> sortByLeveAscThenNameAsc() {
+        // Obținem toți astornautii din repository
+        List<Astronaut> astronauts = astronautRepo.findAll();
+
+        // Sortăm și formatăm
+        return astronauts.stream()
+                .sorted((f1, f2) -> {
+                    int levelCompare = Integer.compare(f1.getExperienceLevel(), f2.getExperienceLevel());
+                    if (levelCompare != 0) {
+                        return levelCompare;
+                    }
+
+                    return f2.getName().compareToIgnoreCase(f1.getName());
+                })
+
+                .map(f -> String.format("[#%d] %s | %s | %s | exp=%s",
+                        f.getId(),
+                        f.getName(),
+                        f.getSpacecraft(),
+                        f.getStatus(),
+                        f.getExperienceLevel()))
+                .toList();
+    }
+
+    ///EXERCIȚIU 4 - Salvare în fișier
+
+    public void saveSortedAstronautsToFile() {
+
+        List<String> sortedFahrers = sortByLeveAscThenNameAsc();
+
+
+        Path filePath = Path.of("data/astronauts_sorted.txt");
+
+        try {
+
+            java.nio.file.Files.write(filePath, sortedFahrers);
+
+        } catch (Exception e) {
+
+            System.err.println("Error writing to file: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
 
 }

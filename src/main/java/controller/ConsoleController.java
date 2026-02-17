@@ -67,7 +67,7 @@ public class ConsoleController {
 
         menu.put(2, new MenuItem("Filter active atro by spacecraft and status", this::option2));
         menu.put(3, new MenuItem("Sort astro: level desc, name asc", this::option3));
-//        menu.put(4, new MenuItem("Write sorted drivers to data/drivers_sorted.txt", this::option4));
+        menu.put(4, new MenuItem("Write sorted astro to data/astronauts_sorted.txt", this::option4));
 //        menu.put(5, new MenuItem("Compute points for first 5 events", this::option5));
 //        menu.put(6, new MenuItem("Ranking Top 5 drivers by total score", this::option6));
 //        menu.put(7, new MenuItem("Generate data/race_report.txt", this::option7));
@@ -108,10 +108,10 @@ public class ConsoleController {
                 .forEach(System.out::println);
     }
 
-//    private void option4() {
-//        AstronautService.saveSortedAstronautsToFile();
-//        System.out.println("Saved to data/vehicles_sorted.txt");
-//    }
+    private void option4() {
+        AstronautService.saveSortedAstronautsToFile();
+        System.out.println("Saved to data/vehicles_sorted.txt");
+    }
 //
 //    private void option5() {
 //        MissionEventService.calculateAndPrintRiskScore()
