@@ -7,6 +7,8 @@ import java.util.List;
 public class AstronautService {
     // Repository-ul pentru accesul la date
     private final AstronautRepo astronautRepo;
+    private final MissionEventService eventService = new MissionEventService();
+    private final SupplyService supllyService = new SupplyService();
 
      ///Constructor - inițializează repository-ul cu calea către JSON
 
@@ -18,7 +20,7 @@ public class AstronautService {
 
     public void printAstronautsCount() {
         long count = astronautRepo.count();
-        System.out.printf("Drivers loaded: %d%n", count);
+        System.out.printf("Astronauts loaded: %d%n", count);
     }
 /// Returnează lista tuturor astronautilor
 
@@ -117,20 +119,35 @@ public class AstronautService {
 
     public void saveSortedAstronautsToFile() {
 
-        List<String> sortedFahrers = sortByLeveAscThenNameAsc();
+        List<String> sortedAstronauts = sortByLeveAscThenNameAsc();
 
 
         Path filePath = Path.of("data/astronauts_sorted.txt");
 
         try {
 
-            java.nio.file.Files.write(filePath, sortedFahrers);
+            java.nio.file.Files.write(filePath, sortedAstronauts);
 
         } catch (Exception e) {
 
             System.err.println("Error writing to file: " + e.getMessage());
             e.printStackTrace();
         }
+    }
+    
+    /// EXERCITIUL 6 
+    /**
+     * Clasa intern pentru ranking
+     */
+    private static class RankingEntry {
+        private final Astronaut astronaut;
+        private final int score;
+        public RankingEntry(Astronaut astronaut, int score) {
+            this.astronaut = astronaut;
+            this.score = score;
+        }
+        public Astronaut getAstronaut() { return astronaut; }
+        public int getScore() { return score; }
     }
 
 }
