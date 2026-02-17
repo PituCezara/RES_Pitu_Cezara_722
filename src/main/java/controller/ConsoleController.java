@@ -65,7 +65,7 @@ public class ConsoleController {
         menu.put(1, new MenuItem("Load & print counts + all drivers", this::option1));
 
 
-//        menu.put(2, new MenuItem("Filter active vehicle by type and status", this::option2));
+        menu.put(2, new MenuItem("Filter active vehicle by type and status", this::option2));
 //        menu.put(3, new MenuItem("Sort drivers: skill desc, name asc", this::option3));
 //        menu.put(4, new MenuItem("Write sorted drivers to data/drivers_sorted.txt", this::option4));
 //        menu.put(5, new MenuItem("Compute points for first 5 events", this::option5));
@@ -92,20 +92,16 @@ public class ConsoleController {
         AstronautService.printAllAstronauts().forEach(System.out::println);
     }
 
-//
-//    //ex2
-//    private void option2() {
-//        // Citim type
-//        String type = readNonEmpty("Input vehicle type: ");
-//
-//        // Citim status
-//        String statusInput = readNonEmpty("Input status  ");
-//        AstronautStatus status = AstronautStatus.valueOf(statusInput.toUpperCase());
-//
-//        // Filtrăm și afișăm
-//        AstronautService.filterAstronautsByTypeAndStatus(type, status)
-//                .forEach(System.out::println);
-//    }
+
+    //ex2
+    private void option2() {
+        // Citim type
+        String type = readNonEmpty("Input Astronaut spacecraft: ");
+
+        // Filtrăm și afișăm
+        AstronautService.filterActiveAstronautsBySpacecraft(type)
+                .forEach(System.out::println);
+    }
 //
 //    private void option3() {
 //        AstronautService.sortByOwnerAscThenIdDesc()

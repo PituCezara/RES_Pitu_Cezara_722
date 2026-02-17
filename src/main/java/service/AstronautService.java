@@ -1,5 +1,6 @@
 package service;
 import model.Astronaut;
+import model.AstronautStatus;
 import repository.AstronautRepo;
 import java.nio.file.Path;
 import java.util.List;
@@ -34,4 +35,26 @@ public class AstronautService {
                         f.getExperienceLevel()))
                 .toList();
     }
+
+    /// EXERCIȚIU 2 - Filtrare după team(spacecraft) și status ACTIVE
+
+    public List<String> filterActiveAstronautsBySpacecraft(String spacecraft) {
+
+        List<Astronaut> astronauts = astronautRepo.findAll();
+
+
+        return astronauts.stream()
+
+                .filter(f -> f.getSpacecraft().equalsIgnoreCase(spacecraft)
+                        && f.getStatus() == AstronautStatus.ACTIVE)
+
+                .map(f -> String.format("[#%d] %s | %s | %s | exp=%s",
+                        f.getId(),
+                        f.getName(),
+                        f.getSpacecraft(),
+                        f.getStatus(),
+                        f.getExperienceLevel()))
+                .toList();
+    }
+
 }
